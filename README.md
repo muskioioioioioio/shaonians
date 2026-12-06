@@ -1,9 +1,9 @@
 # shaonians
 
-> **Teenagers who swore to change the world—and never stopped doing it.**  
+> **Those who vowed in their youth to change the world—and actually kept changing it.**  
 > *Timelines of those who kept that vow and actually reshaped civilization.*
 
-**True to your first vow, forever a Shaonian.**  
+**True to your first dream, still that kid.**  
 **不忘初心，即少年。**
 
 ---
