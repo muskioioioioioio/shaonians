@@ -9,8 +9,6 @@
 
 ---
 
-## 
-
 Human peace has lasted barely two hundred years. Much of modern science, technology, and democracy was forged in the English-speaking world.
 
 When I was a teenager, I looked at the world and saw it being built, sustained, and refined by scientists and builders of democracy. They stood like pillars—giants holding up the sky to shelter ordinary people from the wind and rain.
@@ -20,8 +18,6 @@ If I cannot become one of those pillars holding up civilization alongside them, 
 *— To keep your original fire is to stay forever young.*
 
 ---
-
-## 
 
 人类的和平才仅仅只有两百年。现代世界大部分的科技文明与民主，是由英文世界构建起来的。
 
