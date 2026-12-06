@@ -9,7 +9,7 @@
 
 ---
 
-## Why This Exists
+## 
 
 Human peace has lasted barely two hundred years. Much of modern science, technology, and democracy was forged in the English-speaking world.
 
@@ -21,7 +21,7 @@ If I cannot become one of those pillars holding up civilization alongside them, 
 
 ---
 
-## 缘起
+## 
 
 人类的和平才仅仅只有两百年。现代世界大部分的科技文明与民主，是由英文世界构建起来的。
 
