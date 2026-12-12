@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shaonians — 不忘初心，即少年。</title>
+  <style>
+    /* =====================================================================
+       1. Linear × macOS Dual-Theme Design Tokens
+       ===================================================================== */
+    :root {
+      --mac-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC', 'Helvetica Neue', sans-serif;
+      --mac-font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, 'PingFang SC', monospace;
+
+      --mac-size-title2: 17px;
+      --mac-lh-title2: 23px;
+      --mac-ls-title2: -0.016em;
+      --mac-size-body: 13px;
+      --mac-lh-body: 20px;
+      --mac-ls-body: 0;
+      --mac-ls-heading-cn: 0.008em;
+      --mac-size-callout: 12px;
+      --mac-lh-callout: 17px;
+      --mac-size-caption: 11px;
+      --mac-lh-caption: 14px;
+
+      /* Light Mode — Crisp Pure White Archival Surface */
+      --bg: #FFFFFF;
+      --surface-note: #F5F5F7;
+      --surface-hover: #F5F5F7;
+      --surface-chip: rgba(0, 0, 0, 0.05);
+      --surface-chip-hover: rgba(0, 0, 0, 0.095);
+      --input-bg: #FAFAFC;
+
+      --sep: rgba(0, 0, 0, 0.10);
+      --sep-soft: rgba(0, 0, 0, 0.06);
+      --sep-strong: rgba(0, 0, 0, 0.24);
+      --spine-mid: rgba(0, 0, 0, 0.16);
+      --spine-end: rgba(0, 0, 0, 0.02);
+      --spine-active: #1D1D1F;
+      --bead-ring: rgba(0, 0, 0, 0.11);
+      --year-tick: rgba(0, 0, 0, 0.20);
+
+      --mac-label: #1D1D1F;
+      --mac-label-branch: #3A3A3C;
+      --mac-label-2: #6E6E73;
+      --mac-label-3: #8E8E93;
+      --mac-blue: #007AFF;
+      --mac-blue-text: #0066D6;
+      --mac-red: #C91D14;
+
+      /* 38px macOS Dynamic Island — Frosted Light */
+      --island-bg: rgba(255, 255, 255, 0.86);
+      --island-border: rgba(0, 0, 0, 0.11);
+      --island-shadow: 0 8px 26px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.94);
+      --island-sep: rgba(0, 0, 0, 0.11);
+      --island-ink: #1D1D1F;
+      --island-muted: #6E6E73;
+      --island-tab-hover: rgba(0, 0, 0, 0.045);
+      --island-tab-active-bg: rgba(0, 0, 0, 0.08);
+      --island-tab-active-ink: #1D1D1F;
+      --island-seg-track: rgba(0, 0, 0, 0.055);
+      --island-seg-border: rgba(0, 0, 0, 0.07);
+      --island-seg-active-bg: #FFFFFF;
+      --island-seg-active-ink: #1D1D1F;
+      --island-seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+      --island-circle-bg: rgba(0, 0, 0, 0.055);
+      --island-circle-hover: rgba(0, 0, 0, 0.10);
+      --island-dot: #1D1D1F;
+
+      --modal-backdrop: rgba(0, 0, 0, 0.30);
+      --modal-bg: #FFFFFF;
+      --modal-shadow: 0 22px 64px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.10);
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Mode — Linear × macOS Obsidian */
+    [data-theme="dark"] {
+      --bg: #0B0B0D;
+      --surface-note: #141417;
+      --surface-hover: #141417;
+      --surface-chip: rgba(255, 255, 255, 0.07);
+      --surface-chip-hover: rgba(255, 255, 255, 0.13);
+      --input-bg: #111114;
+
+      --sep: rgba(255, 255, 255, 0.10);
+      --sep-soft: rgba(255, 255, 255, 0.06);
+      --sep-strong: rgba(255, 255, 255, 0.28);
+      --spine-mid: rgba(255, 255, 255, 0.16);
+      --spine-end: rgba(255, 255, 255, 0.02);
+      --spine-active: #F5F5F7;
+      --bead-ring: rgba(255, 255, 255, 0.16);
+      --year-tick: rgba(255, 255, 255, 0.24);
+
+      --mac-label: #F5F5F7;
+      --mac-label-branch: #D1D1D6;
+      --mac-label-2: #98989D;
+      --mac-label-3: #6E6E73;
+      --mac-blue: #0A84FF;
+      --mac-blue-text: #409CFF;
+      --mac-red: #FF453A;
+
+      /* 38px macOS Dynamic Island — Frosted Obsidian */
+      --island-bg: rgba(24, 24, 27, 0.88);
+      --island-border: rgba(255, 255, 255, 0.15);
+      --island-shadow: 0 12px 32px rgba(0, 0, 0, 0.50), inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
+      --island-sep: rgba(255, 255, 255, 0.14);
+      --island-ink: #F5F5F7;
+      --island-muted: #98989D;
+      --island-tab-hover: rgba(255, 255, 255, 0.08);
+      --island-tab-active-bg: rgba(255, 255, 255, 0.14);
+      --island-tab-active-ink: #FFFFFF;
+      --island-seg-track: rgba(255, 255, 255, 0.07);
+      --island-seg-border: rgba(255, 255, 255, 0.09);
+      --island-seg-active-bg: #F5F5F7;
+      --island-seg-active-ink: #0B0B0D;
+      --island-seg-active-shadow: none;
+      --island-circle-bg: rgba(255, 255, 255, 0.09);
+      --island-circle-hover: rgba(255, 255, 255, 0.16);
+      --island-dot: #F5F5F7;
+
+      --modal-backdrop: rgba(0, 0, 0, 0.68);
+      --modal-bg: #141417;
+      --modal-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    }
+
+    /* =====================================================================
+       2. Base Reset & HIG Typography
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--mac-label);
+      font-family: var(--mac-font-sans);
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      letter-spacing: var(--mac-ls-body);
+      font-variant-numeric: tabular-nums;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--mac-label);
+      overflow-x: hidden;
+      transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =====================================================================
+       3. Top Floating Dynamic Island Menu (38px Goldilocks + Dual-Theme)
+       ===================================================================== */
+    .island-dock {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+
+    .island {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 6px 0 13px;
+      border-radius: 9999px;
+      background: var(--island-bg);
+      border: 0.5px solid var(--island-border);
+      box-shadow: var(--island-shadow);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .island::-webkit-scrollbar { display: none; }
+
+    .island-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 26px;
+      padding: 0 2px;
+      font-size: var(--mac-size-body);
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1;
+      color: var(--island-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .island-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--island-dot);
+      flex-shrink: 0;
+    }
+
+    .island-sep {
+      width: 0.5px;
+      height: 14px;
+      background: var(--island-sep);
+      flex-shrink: 0;
+    }
+
+    .island-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .island-tab {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1;
+      color: var(--island-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .island-tab:hover {
+      background: var(--island-tab-hover);
+      color: var(--island-ink);
+    }
+
+    .island-tab.is-active {
+      background: var(--island-tab-active-bg);
+      color: var(--island-tab-active-ink);
+      font-weight: 600;
+    }
+
+    .island-lang {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 2px;
+      border-radius: 9999px;
+      background: var(--island-seg-track);
+      border: 0.5px solid var(--island-seg-border);
+      flex-shrink: 0;
+    }
+
+    .island-lang-btn {
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1;
+      color: var(--island-muted);
+      white-space: nowrap;
+      transition: all 0.15s var(--ease);
+    }
+
+    .island-lang-btn:hover { color: var(--island-ink); }
+
+    .island-lang-btn.is-active {
+      background: var(--island-seg-active-bg);
+      color: var(--island-seg-active-ink);
+      box-shadow: var(--island-seg-active-shadow);
+    }
+
+    .island-theme {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--island-circle-bg);
+      color: var(--island-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .island-theme:hover { background: var(--island-circle-hover); }
+    .island-theme:active { transform: scale(0.92); }
+
+    .island-theme svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =====================================================================
+       4. Clean-Desk Stage & Compact Identity Header
+       ===================================================================== */
+    .stage {
+      position: relative;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 72px 24px 96px;
+      min-height: 100vh;
+    }
+
+    .view-panel {
+      display: none;
+      animation: viewFade 0.18s var(--ease);
+    }
+
+    .view-panel.is-active { display: block; }
+
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subject-head {
+      text-align: center;
+      margin: 0 auto 24px;
+    }
+
+    .subject-name {
+      font-size: 20px;
+      line-height: 26px;
+      letter-spacing: -0.018em;
+      font-weight: 600;
+      color: var(--mac-label);
+    }
+
+    .subject-sub {
+      margin-top: 3px;
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      color: var(--mac-label-2);
+    }
+
+    /* Editor Action Strip — Hidden Completely in Clean Reading Mode */
+    .editor-bar {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    body.is-editing .editor-bar {
+      display: flex;
+    }
+
+    .ed-btn {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 0.5px solid var(--sep);
+      background: var(--surface-chip);
+      font-size: var(--mac-size-callout);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--mac-label);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ed-btn:hover {
+      background: var(--surface-chip-hover);
+      border-color: var(--sep-strong);
+    }
+
+    .ed-btn.is-primary {
+      background: var(--spine-active);
+      border-color: var(--spine-active);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Hall of Fame Manifesto */
+    .hall-head {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 30px;
+    }
+
+    .hall-title {
+      font-size: 22px;
+      line-height: 28px;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: var(--mac-label);
+      margin-bottom: 16px;
+    }
+
+    .manifesto {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .manifesto p {
+      font-size: var(--mac-size-body);
+      line-height: 21px;
+      letter-spacing: 0;
+      color: var(--mac-label-branch);
+    }
+
+    /* =====================================================================
+       5. REFINED CENTRAL SPINE (Level-1 xxxx年 ↔ Level-2 ○/● Beads)
+       ===================================================================== */
+    .spine-zone {
+      position: relative;
+      padding: 6px 0 26px;
+    }
+
+    /* Refined 1px Architectural Hairline with Soft Luminous Fade */
+    .spine-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        var(--spine-end) 0%,
+        var(--spine-mid) 22px,
+        var(--spine-mid) calc(100% - 22px),
+        var(--spine-end) 100%
+      );
+      pointer-events: none;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* LEVEL 1 DIRECTORY: xxxx年 Interleaved Directly on the Central Spine */
+    .spine-year-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 28px 0 14px;
+    }
+
+    .spine-year-row:first-child {
+      margin-top: 2px;
+    }
+
+    .spine-year-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: var(--bg);
+      transition: background-color 0.2s var(--ease);
+    }
+
+    .spine-year-label {
+      font-size: var(--mac-size-body);
+      line-height: 18px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--mac-label-2);
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .spine-year-row.is-active .spine-year-label {
+      color: var(--mac-label);
+    }
+
+    /* LEVEL 2 DIRECTORY: Event Node (○ / ●) Interleaved Under Its Year */
+    .t-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .t-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Left Wing: Objective Event Title + Exact Date */
+    .t-left {
+      grid-column: 1;
+      text-align: right;
+      padding: 2px 14px 0 0;
+    }
+
+    .t-title {
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      letter-spacing: var(--mac-ls-heading-cn);
+      font-weight: 600;
+      color: var(--mac-label);
+    }
+
+    .t-date {
+      margin-top: 2px;
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      letter-spacing: 0;
+      color: var(--mac-label-3);
+    }
+
+    /* Inline Node Reorder & Edit Controls (Visible ONLY in Editor Mode) */
+    .node-ed-ops {
+      display: none;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    body.is-editing .node-ed-ops {
+      display: flex;
+    }
+
+    .mini-op {
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      border: 0.5px solid var(--sep);
+      background: var(--surface-chip);
+      font-size: var(--mac-size-caption);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--mac-label-2);
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.14s ease;
+    }
+
+    .mini-op:hover:not(:disabled) {
+      color: var(--mac-label);
+      background: var(--surface-chip-hover);
+      border-color: var(--sep-strong);
+    }
+
+    .mini-op:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .mini-op.is-danger:hover {
+      color: var(--mac-red);
+      border-color: var(--mac-red);
+    }
+
+    /* Center Axis: Refined 10px Seamless Circular Bead ○ / ● on the 1px Line */
+    .t-axis {
+      grid-column: 2;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .node-bead-btn {
+      width: 24px;
+      height: var(--mac-lh-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .node-bead {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--mac-label-2);
+      transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.22s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .t-row:hover .node-bead {
+      border-color: var(--spine-active);
+      transform: scale(1.1);
+    }
+
+    .t-row.is-active .node-bead,
+    .t-row.has-note .node-bead {
+      background: var(--spine-active);
+      border-color: var(--spine-active);
+      box-shadow: 0 0 0 3px var(--bead-ring);
+    }
+
+    /* Right Wing: Structured Factual Record Formula (背景 + 情况 + 行内注) */
+    .t-right {
+      grid-column: 3;
+      text-align: left;
+      padding: 2px 0 0 14px;
+    }
+
+    .fact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fact-line {
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      letter-spacing: 0;
+      color: var(--mac-label-branch);
+    }
+
+    .fact-key {
+      font-size: var(--mac-size-caption);
+      font-weight: 600;
+      color: var(--mac-label-3);
+      margin-right: 6px;
+    }
+
+    /* Inline Footnote Trigger Right After Record */
+    .note-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+      padding: 0 6px;
+      margin-left: 6px;
+      border-radius: 4px;
+      vertical-align: 1px;
+      font-size: var(--mac-size-caption);
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1;
+      color: var(--mac-label-2);
+      background: var(--surface-chip);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .note-inline:hover {
+      background: var(--surface-chip-hover);
+      color: var(--mac-label);
+    }
+
+    .t-row.has-note .note-inline {
+      background: var(--spine-active);
+      color: var(--bg);
+    }
+
+    /* Clean In-Place「注」Panel (Distinguishes 个人分析 / 事实补充) */
+    .note-panel {
+      display: none;
+      margin-top: 9px;
+      background: var(--surface-note);
+      border-radius: 8px;
+      padding: 10px 12px;
+      animation: noteDrop 0.18s var(--ease);
+    }
+
+    .t-row.has-note .note-panel {
+      display: block;
+    }
+
+    @keyframes noteDrop {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .note-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .note-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .note-item-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .note-kind {
+      font-size: 10.5px;
+      line-height: 1;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--surface-chip);
+      color: var(--mac-label-2);
+    }
+
+    .note-kind.is-analysis {
+      color: var(--mac-blue-text);
+      background: rgba(0, 122, 255, 0.11);
+    }
+
+    [data-theme="dark"] .note-kind.is-analysis {
+      background: rgba(10, 132, 255, 0.20);
+    }
+
+    .note-text {
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      letter-spacing: 0;
+      color: var(--mac-label-2);
+    }
+
+    .note-source {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 0.5px solid var(--sep-soft);
+      font-size: var(--mac-size-caption);
+      line-height: var(--mac-lh-caption);
+      color: var(--mac-label-3);
+    }
+
+    /* =====================================================================
+       6. Hall of Fame — Same 10px Seamless ○ / ● Central Spine Beads
+       ===================================================================== */
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .p-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .p-row.is-gap-top { margin-top: 14px; }
+
+    .p-left {
+      grid-column: 1;
+      text-align: right;
+      padding-right: 14px;
+    }
+
+    .p-name {
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      letter-spacing: var(--mac-ls-heading-cn);
+      font-weight: 600;
+      color: var(--mac-label);
+    }
+
+    .p-row.is-reserved .p-name {
+      font-weight: 400;
+      color: var(--mac-label-3);
+    }
+
+    .p-axis {
+      grid-column: 2;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .p-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--mac-label-2);
+    }
+
+    .p-row.is-reserved .p-dot { border-color: var(--mac-label-3); }
+
+    .p-row.is-live .p-dot {
+      background: var(--spine-active);
+      border-color: var(--spine-active);
+      box-shadow: 0 0 0 3px var(--bead-ring);
+    }
+
+    .p-right {
+      grid-column: 3;
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    .figure-link {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 8px;
+      margin: -4px -8px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .figure-link:hover { background: var(--surface-hover); }
+
+    .figure-name {
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      font-weight: 600;
+      letter-spacing: var(--mac-ls-heading-cn);
+      color: var(--mac-label);
+    }
+
+    .figure-span {
+      font-size: var(--mac-size-callout);
+      color: var(--mac-label-2);
+    }
+
+    .figure-arrow {
+      font-size: var(--mac-size-callout);
+      color: var(--mac-label-3);
+      transition: transform 0.16s var(--ease), color 0.15s ease;
+    }
+
+    .figure-link:hover .figure-arrow {
+      color: var(--mac-label);
+      transform: translateX(2px);
+    }
+
+    .p-empty {
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      color: var(--mac-label-3);
+    }
+
+    /* =====================================================================
+       7. Placeholder View (庙堂之上 / 文明之巅 / 史官)
+       ===================================================================== */
+    .placeholder-stage {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .placeholder-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to bottom,
+        var(--spine-end) 0%,
+        var(--spine-mid) 25%,
+        var(--spine-mid) 75%,
+        var(--spine-end) 100%
+      );
+      pointer-events: none;
+    }
+
+    .placeholder-core {
+      position: relative;
+      z-index: 2;
+      background: var(--bg);
+      padding: 14px 20px;
+    }
+
+    .placeholder-title {
+      font-size: var(--mac-size-title2);
+      line-height: var(--mac-lh-title2);
+      letter-spacing: var(--mac-ls-title2);
+      font-weight: 600;
+      color: var(--mac-label);
+      margin-bottom: 4px;
+    }
+
+    .placeholder-desc {
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      color: var(--mac-label-3);
+    }
+
+    /* =====================================================================
+       8. Minimal Footer (Strictly 2 PRD Links Only) & Quiet Corner Editor Entry
+       ===================================================================== */
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: var(--mac-size-callout);
+      color: var(--mac-label-3);
+    }
+
+    .footer-link {
+      color: var(--mac-label-3);
+      padding: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover { color: var(--mac-label); }
+
+    .footer-sep {
+      width: 1px;
+      height: 10px;
+      background: var(--sep);
+    }
+
+    /* Discreet Bottom-Left Editor Mode Toggle (Invisible Noise Until Clicked) */
+    .editor-corner-btn {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 90;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      border: 0.5px solid var(--sep);
+      background: var(--bg);
+      font-size: var(--mac-size-callout);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--mac-label-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .editor-corner-btn:hover {
+      color: var(--mac-label);
+      border-color: var(--sep-strong);
+    }
+
+    body.is-editing .editor-corner-btn {
+      background: var(--spine-active);
+      border-color: var(--spine-active);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       9. Modals (Public-Good Notice & Node Formula Editor)
+       ===================================================================== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-mask.is-open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--modal-bg);
+      border-radius: 12px;
+      box-shadow: var(--modal-shadow);
+      padding: 18px 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 0.5px solid var(--sep-soft);
+    }
+
+    .modal-title {
+      font-size: var(--mac-size-title2);
+      line-height: var(--mac-lh-title2);
+      letter-spacing: var(--mac-ls-title2);
+      font-weight: 600;
+      color: var(--mac-label);
+    }
+
+    .modal-close {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mac-label-2);
+      font-size: 16px;
+    }
+
+    .modal-close:hover {
+      background: var(--surface-chip-hover);
+      color: var(--mac-label);
+    }
+
+    .notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice-item h4 {
+      font-size: var(--mac-size-body);
+      line-height: var(--mac-lh-body);
+      letter-spacing: var(--mac-ls-heading-cn);
+      font-weight: 600;
+      color: var(--mac-label);
+      margin-bottom: 2px;
+    }
+
+    .notice-item p {
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      color: var(--mac-label-2);
+    }
+
+    /* Formula Editor Form */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: var(--mac-size-caption);
+      font-weight: 600;
+      color: var(--mac-label-2);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 0.5px solid var(--sep);
+      background: var(--input-bg);
+      font-size: var(--mac-size-callout);
+      line-height: var(--mac-lh-callout);
+      color: var(--mac-label);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--mac-blue);
+    }
+
+    .form-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--sep-soft);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast-bar {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 260;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--spine-active);
+      color: var(--bg);
+      font-size: var(--mac-size-callout);
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s var(--ease);
+    }
+
+    .toast-bar.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       10. Narrow / Mobile Screen Adaptation
+       ===================================================================== */
+    @media (max-width: 660px) {
+      .stage { padding: 66px 14px 90px; }
+
+      .spine-rail {
+        left: 15px;
+        transform: none;
+      }
+
+      .spine-year-row { justify-content: flex-start; }
+      .spine-year-wrap { padding: 2px 6px 2px 0; }
+      .year-tick-bar { display: none; }
+
+      .t-row,
+      .p-row {
+        grid-template-columns: 30px minmax(0, 1fr);
+        row-gap: 4px;
+      }
+
+      .t-axis,
+      .p-axis {
+        grid-column: 1;
+        grid-row: 1;
+        justify-content: center;
+      }
+
+      .t-left,
+      .p-left {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        padding: 2px 0 0 10px;
+      }
+
+      .node-ed-ops { justify-content: flex-start; }
+
+      .t-right,
+      .p-right {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 2px 0 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 38px Dual-Theme macOS Dynamic Island Menu -->
+  <header class="island-dock" role="banner">
+    <nav class="island" aria-label="Dynamic Island Menu">
+      <button type="button" class="island-brand" id="brandBtn">
+        <span class="island-dot" aria-hidden="true"></span>
+        <span>shaonians</span>
+      </button>
+
+      <span class="island-sep" aria-hidden="true"></span>
+
+      <div class="island-tabs" role="tablist">
+        <button type="button" class="island-tab" data-view="hall" role="tab"></button>
+        <button type="button" class="island-tab is-active" data-view="musk" role="tab"></button>
+        <button type="button" class="island-tab" data-view="court" role="tab"></button>
+        <button type="button" class="island-tab" data-view="apex" role="tab"></button>
+        <button type="button" class="island-tab" data-view="historian" role="tab"></button>
+      </div>
+
+      <span class="island-sep" aria-hidden="true"></span>
+
+      <div class="island-lang" role="group" aria-label="Language">
+        <button type="button" class="island-lang-btn" id="langZh">中文</button>
+        <button type="button" class="island-lang-btn" id="langEn">EN</button>
+      </div>
+
+      <button type="button" class="island-theme" id="themeBtn" aria-label="Toggle theme"></button>
+    </nav>
+  </header>
+
+  <main class="stage">
+
+    <!-- VIEW 1: Biography Timeline (Level-1 xxxx年 ↔ Level-2 ○/● Structured Records) -->
+    <section class="view-panel is-active" id="view-musk" aria-labelledby="muskName">
+      <div class="subject-head">
+        <h1 class="subject-name" id="muskName"></h1>
+        <p class="subject-sub" id="muskSub"></p>
+        <div class="editor-bar">
+          <button type="button" class="ed-btn is-primary" id="addEventBtn"></button>
+          <button type="button" class="ed-btn" id="exportArchiveBtn"></button>
+          <button type="button" class="ed-btn" id="resetArchiveBtn"></button>
+        </div>
+      </div>
+
+      <div class="spine-zone">
+        <div class="spine-rail" aria-hidden="true"></div>
+        <div class="timeline-list" id="timelineList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Hall of Fame -->
+    <section class="view-panel" id="view-hall" aria-labelledby="hallTitle">
+      <div class="hall-head">
+        <h1 class="hall-title" id="hallTitle"></h1>
+        <div class="manifesto" id="hallManifesto"></div>
+      </div>
+
+      <div class="spine-zone">
+        <div class="spine-rail" aria-hidden="true"></div>
+        <div class="pillar-list" id="pillarList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3/4/5: Placeholders -->
+    <section class="view-panel" id="view-placeholder" aria-labelledby="placeholderTitle">
+      <div class="placeholder-stage">
+        <div class="placeholder-spine" aria-hidden="true"></div>
+        <div class="placeholder-core">
+          <h1 class="placeholder-title" id="placeholderTitle"></h1>
+          <p class="placeholder-desc" id="placeholderDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer (Strictly 2 PRD Links Only) -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a class="footer-link" id="footerGithub" href="https://github.com/muskioioioioioio/shaonians" target="_blank" rel="noopener noreferrer"></a>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <button type="button" class="footer-link" id="footerNotice"></button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Discreet Bottom-Left Editor Mode Switch -->
+  <button type="button" class="editor-corner-btn" id="editorModeBtn"></button>
+
+  <!-- Toast Feedback -->
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <!-- Public-Good & Compute Notice Modal -->
+  <div class="modal-mask" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="noticeTitle"></h2>
+        <button type="button" class="modal-close" id="noticeClose" aria-label="Close">×</button>
+      </div>
+      <div class="notice-list" id="noticeList"></div>
+    </div>
+  </div>
+
+  <!-- Node Formula Editor Modal (Add / Edit Event + Personal Analysis Note) -->
+  <div class="modal-mask" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="editorModalTitle"></h2>
+        <button type="button" class="modal-close" id="editorClose" aria-label="Close">×</button>
+      </div>
+      <form class="form-grid" id="nodeForm">
+        <div class="form-row-2">
+          <div class="field">
+            <label for="fYear" id="lYear"></label>
+            <input id="fYear" type="number" min="1800" max="2100" required />
+          </div>
+          <div class="field">
+            <label for="fDate" id="lDate"></label>
+            <input id="fDate" type="text" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fTitle" id="lTitle"></label>
+          <input id="fTitle" type="text" required />
+        </div>
+        <div class="field">
+          <label for="fBg" id="lBg"></label>
+          <textarea id="fBg" required></textarea>
+        </div>
+        <div class="field">
+          <label for="fFact" id="lFact"></label>
+          <textarea id="fFact" required></textarea>
+        </div>
+        <div class="field">
+          <label for="fFactNote" id="lFactNote"></label>
+          <textarea id="fFactNote"></textarea>
+        </div>
+        <div class="field">
+          <label for="fAnalysis" id="lAnalysis"></label>
+          <textarea id="fAnalysis"></textarea>
+        </div>
+        <div class="field">
+          <label for="fSource" id="lSource"></label>
+          <input id="fSource" type="text" />
+        </div>
+        <div class="form-foot">
+          <button type="button" class="ed-btn" id="editorCancel"></button>
+          <button type="submit" class="ed-btn is-primary" id="editorSave"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       Pure Single-Language Content & Structured Factual Event Formula
+       Formula per node:
+         Level 1: year (e.g. 2008年 / 2022年)
+         Level 2: exactDate + objective title + background + factual record
+         Optional 注: factual supplement + personal analysis + source
+       ===================================================================== */
+    const INITIAL_EVENTS = {
+      zh: [
+        {
+          id: 'e2002_spacex',
+          year: 2002,
+          exactDate: '2002年5月',
+          title: '创立太空探索技术公司（SpaceX）',
+          bg: '传统航天发射报价居高不下，赴俄采购退役洲际导弹改装方案谈判破裂。',
+          fact: '在加州埃尔塞贡多组建核心工程团队，拆解航空铝、钛、铜与碳纤维原料成本，启动梅林液体火箭发动机自主研制。',
+          factNote: '首款火箭猎鹰 1 号早期预算约为 1 亿美元，全额来自其出售 PayPal 所得个人资金。',
+          analysis: '这一步决定了后续二十年的底层方法：不接受行业既定报价，直接回到原材料物理账本重建产业链。',
+          source: 'SpaceX 公开企业史与早期工程团队访谈'
+        },
+        {
+          id: 'e2008_f1',
+          year: 2008,
+          exactDate: '2008年9月28日',
+          title: '猎鹰 1 号第四次发射成功入轨',
+          bg: '猎鹰 1 号此前连续三次发射失败，公司账面资金仅够支撑最后一次试射。',
+          fact: '第四次发射成功进入预定轨道，成为人类史上首枚由私人企业独立研制并入轨的液体燃料火箭；三个月后获 NASA 16 亿美元国际空间站商业补给合同。',
+          factNote: '发射地点位于太平洋夸贾林环礁奥梅莱克岛。',
+          analysis: '从“民营造火箭是否可行”的质疑，直接跨过生死线成为国家级航天基础设施承包商。',
+          source: 'NASA 商业轨道运输服务（CRS）官方公告'
+        },
+        {
+          id: 'e2008_tesla',
+          year: 2008,
+          exactDate: '2008年12月24日',
+          title: '特斯拉在资金耗尽前完成紧急融资',
+          bg: '全球金融危机爆发，传统车企与投资机构全面收缩，特斯拉距离发不出工资仅剩数日。',
+          fact: '圣诞前夕完成 4000 万美元紧急融资交割，马斯克个人投入几乎全部剩余流动资金并出任 CEO，保住公司继续推进 Model S 研发。',
+          factNote: '此前 2004 年 2 月他领投特斯拉 A 轮并任董事长，此时正式接管日常运营。',
+          analysis: '同一年内双线走到破产边缘仍选择全押实体制造，这种风险承受力是后续十年规模化落地的前提。',
+          source: '2008 年公开财经报道与公司公开文件'
+        },
+        {
+          id: 'e2015_landing',
+          year: 2015,
+          exactDate: '2015年12月21日',
+          title: '猎鹰 9 号一级助推器首次垂直着陆回收',
+          bg: '人类航天史此前数十年间，轨道级运载火箭发射一次即坠毁报废，复用长期被视作不可行。',
+          fact: '猎鹰 9 号将 11 颗通信卫星送入轨道后，一级助推器返回大气层并垂直降落于卡纳维拉尔角 1 号着陆区，完成史上首次轨道级火箭回收。',
+          factNote: '2017 年 3 月 30 日，SpaceX 首次复飞已回收的轨道级助推器，验证可复用进入常态化。',
+          analysis: '把火箭从一次性消耗品改造成可重复起降的交通工具，这是现代航天成本断崖式下降的真正拐点。',
+          source: 'SpaceX 任务实录与国际航天年鉴'
+        },
+        {
+          id: 'e2022_twitter',
+          year: 2022,
+          exactDate: '2022年10月27日',
+          title: '以约 440 亿美元完成收购 Twitter（现 X）',
+          bg: '认为全球公共讨论平台审核机制与算法不透明，先于 2022 年 4 月成为最大单一股东并提出私有化要约。',
+          fact: '完成约 440 亿美元收购交割并退市私有化，随后裁减约八成员工、开源部分推荐算法并引入社区笔记（Community Notes）机制。',
+          factNote: '2023 年 7 月品牌正式更名为 X。',
+          analysis: '这里留给站长写下你对这一事件影响公共舆论场与言论边界的独立分析。',
+          source: '美国证券交易委员会（SEC）退市公告与公开财报'
+        },
+        {
+          id: 'e2024_catch',
+          year: 2024,
+          exactDate: '2024年10月13日',
+          title: '星舰第五次试飞：发射塔半空捕获超重型助推器',
+          bg: '为实现超重型运载系统快速周转复用，放弃传统着陆腿方案，改由发射塔机械臂直接回收箭体。',
+          fact: '超重型助推器完成推举分离后精准返航至博卡奇卡发射台，在半空由发射塔机械臂稳稳夹住回收，验证了史上最大火箭一级塔架捕获。',
+          factNote: '同次任务中星舰上级完成再入大气层并在印度洋预定区域受控溅落。',
+          analysis: '将着陆结构从火箭转移到地面发射塔，减重的同时大幅缩短复用周转周期，为地月与火星货运奠基。',
+          source: 'SpaceX 星舰第五次试飞公开任务记录'
+        }
+      ],
+      en: [
+        {
+          id: 'e2002_spacex',
+          year: 2002,
+          exactDate: 'May 2002',
+          title: 'Founded SpaceX',
+          bg: 'Conventional launch prices remained prohibitively high after negotiations to buy refurbished Russian ICBMs collapsed.',
+          fact: 'Assembled a core engineering team in El Segundo, audited aerospace raw material pricing, and initiated in-house development of the Merlin liquid rocket engine.',
+          factNote: 'Initial Falcon 1 development (~$100M) was funded directly from proceeds of the PayPal sale.',
+          analysis: 'Established the operating principle of the next two decades: reject legacy pricing and rebuild from raw material physics.',
+          source: 'SpaceX corporate archive and early engineer accounts'
+        },
+        {
+          id: 'e2008_f1',
+          year: 2008,
+          exactDate: 'Sep 28, 2008',
+          title: 'Falcon 1 Reached Orbit on Flight 4',
+          bg: 'Three consecutive Falcon 1 launch failures left SpaceX with funding for only one final attempt.',
+          fact: 'Flight 4 successfully reached orbit—the first privately developed liquid-fuel rocket to do so—securing a $1.6B NASA ISS resupply contract three months later.',
+          factNote: 'Launched from Omelek Island in the Kwajalein Atoll.',
+          analysis: 'Crossed the survival threshold from an unproven private venture into core national orbital infrastructure.',
+          source: 'NASA Commercial Resupply Services (CRS) announcement'
+        },
+        {
+          id: 'e2008_tesla',
+          year: 2008,
+          exactDate: 'Dec 24, 2008',
+          title: 'Closed Emergency Financing to Save Tesla',
+          bg: 'Amid the 2008 global financial crisis, investor capital froze and Tesla stood days away from missing payroll.',
+          fact: 'Closed a $40M emergency financing round hours before Christmas Eve, committing nearly all remaining personal liquidity and stepping in as CEO.',
+          factNote: 'Previously led Tesla’s Series A in Feb 2004 as chairman before taking operational control.',
+          analysis: 'Betting all remaining personal capital on physical manufacturing at the brink of insolvency enabled Tesla’s later scale.',
+          source: '2008 financial reporting and corporate filings'
+        },
+        {
+          id: 'e2015_landing',
+          year: 2015,
+          exactDate: 'Dec 21, 2015',
+          title: 'First Vertical Landing of a Falcon 9 Orbital Booster',
+          bg: 'For decades, orbital-class rockets were expended on every launch, keeping access to space costly.',
+          fact: 'After lofting 11 satellites toward orbit, a Falcon 9 first-stage booster descended and touched down upright at Cape Canaveral’s Landing Zone 1.',
+          factNote: 'SpaceX re-flew a recovered orbital booster for the first time on March 30, 2017.',
+          analysis: 'Turning orbital boosters from single-use hardware into reusable vehicles broke the historic cost curve of spaceflight.',
+          source: 'SpaceX mission archive and aerospace yearbooks'
+        },
+        {
+          id: 'e2022_twitter',
+          year: 2022,
+          exactDate: 'Oct 27, 2022',
+          title: 'Completed ~$44B Acquisition of Twitter (now X)',
+          bg: 'Citing concerns over moderation and algorithmic opacity in the global public square, made a take-private bid after becoming its largest shareholder in April 2022.',
+          fact: 'Completed the ~$44B acquisition and delisted the company, cut ~80% of staff, open-sourced parts of the recommendation algorithm, and expanded Community Notes.',
+          factNote: 'Rebranded officially to X in July 2023.',
+          analysis: 'Reserved space for the editor’s independent assessment of how this acquisition reshaped public discourse.',
+          source: 'SEC delisting filings and public records'
+        },
+        {
+          id: 'e2024_catch',
+          year: 2024,
+          exactDate: 'Oct 13, 2024',
+          title: 'Starship Flight 5: Mid-Air Booster Catch by Launch Tower',
+          bg: 'To enable rapid turnaround for a super-heavy vehicle, landing legs were eliminated in favor of catching the booster directly on the launch tower.',
+          fact: 'Following stage separation, the Super Heavy booster returned to Boca Chica and was caught mid-air by the tower’s mechanical arms.',
+          factNote: 'The upper Starship stage completed reentry and controlled splashdown in the Indian Ocean.',
+          analysis: 'Shifting landing hardware from the rocket to the launch tower reduces vehicle mass and unlocks rapid heavy-lift cadence.',
+          source: 'SpaceX Starship Flight 5 mission record'
+        }
+      ]
+    };
+
+    const COPY = {
+      zh: {
+        docTitle: 'shaonians — 不忘初心，即少年。',
+        nav: { hall: '名人堂', musk: '埃隆 · 马斯克', court: '庙堂之上', apex: '文明之巅', historian: '史官' },
+        placeholders: {
+          court: { title: '庙堂之上', desc: '暂作占位 · 后续设计' },
+          apex: { title: '文明之巅', desc: '暂作占位 · 后续设计' },
+          historian: { title: '史官', desc: '暂作占位 · 后续设计' }
+        },
+        hallTitle: '不忘初心，即少年。',
+        manifesto: [
+          '人类的和平才仅仅只有两百年。现代世界的科技文明与民主，大部分是由英文世界构建起来的。',
+          '少年时，我看到的这个世界里是由一群科学家和民主工作者在构造、建造与优化。他们像顶梁柱一样撑起这个文明世界，像巨人一样把天地撑起，庇护地上渺小的人群遮风挡雨。',
+          '如果我不能成为其中一根文明世界的顶梁柱、与他们一起撑起世界，那么哪怕只是成为其中一颗有用处的螺丝钉，我也算成为了我真正想成为的人。'
+        ],
+        pillars: [
+          { name: '科学', live: false, reserved: false, empty: '编纂中' },
+          { name: '民主', live: false, reserved: false, empty: '编纂中' },
+          { name: '文明建造者', live: true, reserved: false, figure: { name: '埃隆 · 马斯克', span: '1971 — 至今' } },
+          { name: '开源者们', live: false, reserved: true, gapTop: true, empty: '预留占位' },
+          { name: '公益组织', live: false, reserved: true, empty: '预留占位' }
+        ],
+        muskName: '埃隆 · 马斯克',
+        muskSub: '1971 — 至今 · 文明建造者',
+        yearSuffix: '年',
+        bgKey: '背景',
+        factKey: '情况',
+        noteWord: '注',
+        factNoteTag: '事实补充',
+        analysisTag: '个人分析',
+        sourcePrefix: '依据：',
+        editorEnter: '编者编辑',
+        editorExit: '退出编辑',
+        addEvent: '+ 新增事件节点',
+        exportArchive: '复制档案文本',
+        resetArchive: '恢复示例',
+        opUp: '↑',
+        opDown: '↓',
+        opEdit: '编辑',
+        opDel: '删除',
+        modalAddTitle: '新增事件节点',
+        modalEditTitle: '编辑事件节点',
+        lYear: '一级年份（如 2022）',
+        lDate: '精确时间（如 2022年10月27日）',
+        lTitle: '事件标题（客观直述）',
+        lBg: '背景（当时局势 / 前提）',
+        lFact: '情况（真实经过、关键数据与结果）',
+        lFactNote: '注 · 事实补充（选填）',
+        lAnalysis: '注 · 个人分析（选填）',
+        lSource: '依据来源（选填）',
+        cancel: '取消',
+        save: '保存节点',
+        toastSaved: '已保存并更新中轴时间线',
+        toastDeleted: '已删除该节点',
+        toastCopied: '已复制档案文本，可直接发给我同步上线',
+        toastReset: '已恢复初始示例',
+        footerGithub: 'GitHub 开源仓库',
+        footerNotice: '公益资源与赞助说明',
+        noticeTitle: '公益资源与赞助说明',
+        noticeItems: [
+          {
+            title: '1. 当前运行现状与算力边界透明披露',
+            body: '本项目目前依托免费静态托管平台运行，现有资源仅足以承载静态名人堂展示与编者独注，无法承受面向全球用户开放「众注」所需的动态计算、存储与人工审核开销，因此现阶段暂不开放全球用户自由添注。'
+          },
+          {
+            title: '2. 史官定位：纯记录、纯公益、无任何宣传目的',
+            body: '本项目如同史官一般，只忠实记录人类文明时间线与人物轨迹，没有任何商业或舆论宣传目的。'
+          },
+          {
+            title: '3. 零资金原则：不接受任何资金赞助',
+            body: '本项目永久不接受任何形式的资金、金钱捐赠或商业变现。'
+          },
+          {
+            title: '4. 仅接受两类非资金支持',
+            body: '（一）运营级计算资源赞助：仅接受来自民主国家知名一线科技企业（如 SpaceX / Starlink、Google、Oracle、Microsoft 等）提供的运营计算资源支持，专门用于未来开放全球用户「注」功能，且绝不附带任何宣传目的；（二）零回报志愿者人力：欢迎无报酬志愿者协助日常运营与校对维护。'
+          }
+        ]
+      },
+      en: {
+        docTitle: 'shaonians — True to your first dream, still that kid.',
+        nav: { hall: 'Hall of Fame', musk: 'Elon Musk', court: 'High Hall', apex: 'Apex', historian: 'Archivist' },
+        placeholders: {
+          court: { title: 'High Hall', desc: 'Placeholder · To be designed' },
+          apex: { title: 'Apex of Civilization', desc: 'Placeholder · To be designed' },
+          historian: { title: 'Archivist', desc: 'Placeholder · To be designed' }
+        },
+        hallTitle: 'True to your first dream, still that kid.',
+        manifesto: [
+          'Human peace has lasted barely two hundred years. Modern science, technology, and democracy were largely built by the English-speaking world.',
+          'When I was a teenager, I looked at this world and saw it being designed, built, and refined by scientists and builders of democracy. They stood like pillars holding up this civilized world—giants holding up the sky, sheltering ordinary people below from wind and rain.',
+          'If I cannot become one of those pillars holding up this world alongside them, then even becoming a single useful bolt in that structure means I will have become the person I truly wanted to be.'
+        ],
+        pillars: [
+          { name: 'Science', live: false, reserved: false, empty: 'In preparation' },
+          { name: 'Democracy', live: false, reserved: false, empty: 'In preparation' },
+          { name: 'Civilization Builders', live: true, reserved: false, figure: { name: 'Elon Musk', span: '1971 — Present' } },
+          { name: 'Open-Source Builders', live: false, reserved: true, gapTop: true, empty: 'Reserved' },
+          { name: 'Public-Good Organizations', live: false, reserved: true, empty: 'Reserved' }
+        ],
+        muskName: 'Elon Musk',
+        muskSub: '1971 — Present · Civilization Builders',
+        yearSuffix: '',
+        bgKey: 'Context',
+        factKey: 'Record',
+        noteWord: 'Notes',
+        factNoteTag: 'Context Note',
+        analysisTag: 'Analysis',
+        sourcePrefix: 'Basis: ',
+        editorEnter: 'Edit Mode',
+        editorExit: 'Done Editing',
+        addEvent: '+ Add Event Node',
+        exportArchive: 'Copy Archive',
+        resetArchive: 'Reset Sample',
+        opUp: '↑',
+        opDown: '↓',
+        opEdit: 'Edit',
+        opDel: 'Delete',
+        modalAddTitle: 'Add Event Node',
+        modalEditTitle: 'Edit Event Node',
+        lYear: 'Year (Level 1, e.g. 2022)',
+        lDate: 'Exact Date (e.g. Oct 27, 2022)',
+        lTitle: 'Event Title (Objective)',
+        lBg: 'Context (Prior Situation)',
+        lFact: 'Record (Factual Events & Outcome)',
+        lFactNote: 'Note · Factual Supplement (Optional)',
+        lAnalysis: 'Note · Personal Analysis (Optional)',
+        lSource: 'Source / Basis (Optional)',
+        cancel: 'Cancel',
+        save: 'Save Node',
+        toastSaved: 'Node saved on timeline',
+        toastDeleted: 'Node removed',
+        toastCopied: 'Archive text copied',
+        toastReset: 'Sample restored',
+        footerGithub: 'GitHub Repository',
+        footerNotice: 'Public-Good & Compute Notice',
+        noticeTitle: 'Public-Good & Compute Resource Notice',
+        noticeItems: [
+          {
+            title: '1. Current Hosting & Compute Transparency',
+            body: 'This project currently runs on free static hosting. Present resources only sustain a static Hall of Fame and editor-curated annotations—not the dynamic compute, storage, and human moderation required for open global crowd-annotations. Public submissions therefore remain closed for now.'
+          },
+          {
+            title: '2. Archival Mandate: Pure Record, Zero Promotion',
+            body: 'Like a historian’s chronicle, shaonians exists solely to document timelines of human civilization. It serves no promotional, marketing, or commercial purpose.'
+          },
+          {
+            title: '3. Zero-Funding Principle',
+            body: 'This project does not accept monetary donations, financial sponsorship, or commercial revenue of any kind.'
+          },
+          {
+            title: '4. Only Two Non-Monetary Forms of Support Accepted',
+            body: '(a) Production-grade compute sponsorship solely from leading technology companies in democratic countries (such as SpaceX / Starlink, Google, Oracle, or Microsoft), strictly dedicated to enabling global reader annotations and carrying zero promotional conditions; (b) unpaid volunteers helping with day-to-day maintenance and verification.'
+          }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       State & Local Draft Persistence (Editor Mode)
+       ===================================================================== */
+    const STORAGE_KEY = 'shaonians_events_draft_v1';
+
+    function detectLang() {
+      const list = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || 'zh'];
+      return list.some(l => String(l).toLowerCase().startsWith('zh')) ? 'zh' : 'en';
+    }
+
+    function cloneInitial() {
+      return {
+        zh: INITIAL_EVENTS.zh.map(x => ({ ...x })),
+        en: INITIAL_EVENTS.en.map(x => ({ ...x }))
+      };
+    }
+
+    function loadEvents() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.zh) && Array.isArray(parsed.en)) return parsed;
+        }
+      } catch (e) {}
+      return cloneInitial();
+    }
+
+    function saveEvents() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.events));
+      } catch (e) {}
+    }
+
+    const state = {
+      lang: detectLang(),
+      theme: 'dark',
+      view: 'musk',
+      isEditing: false,
+      editingNodeId: null,
+      events: loadEvents(),
+      activeId: 'e2008_f1',
+      openNoteId: null
+    };
+
+    const MOON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+    const SUN_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg;
+      el.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-show'), 1800);
+    }
+
+    /* =====================================================================
+       Render Engine
+       ===================================================================== */
+    function render() {
+      const t = COPY[state.lang];
+      document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.body.classList.toggle('is-editing', state.isEditing && state.view === 'musk');
+      document.title = t.docTitle;
+
+      // Dynamic Island
+      document.querySelectorAll('.island-tab[data-view]').forEach(btn => {
+        const v = btn.dataset.view;
+        btn.textContent = t.nav[v];
+        btn.classList.toggle('is-active', state.view === v);
+      });
+      document.getElementById('langZh').classList.toggle('is-active', state.lang === 'zh');
+      document.getElementById('langEn').classList.toggle('is-active', state.lang === 'en');
+      document.getElementById('themeBtn').innerHTML = state.theme === 'dark' ? SUN_SVG : MOON_SVG;
+
+      // Panels
+      const isPlaceholder = ['court', 'apex', 'historian'].includes(state.view);
+      document.getElementById('view-musk').classList.toggle('is-active', state.view === 'musk');
+      document.getElementById('view-hall').classList.toggle('is-active', state.view === 'hall');
+      document.getElementById('view-placeholder').classList.toggle('is-active', isPlaceholder);
+
+      if (isPlaceholder) {
+        const info = t.placeholders[state.view];
+        document.getElementById('placeholderTitle').textContent = info.title;
+        document.getElementById('placeholderDesc').textContent = info.desc;
+      }
+
+      // Editor Controls
+      const cornerBtn = document.getElementById('editorModeBtn');
+      cornerBtn.style.display = state.view === 'musk' ? 'inline-flex' : 'none';
+      cornerBtn.textContent = state.isEditing ? t.editorExit : t.editorEnter;
+      document.getElementById('addEventBtn').textContent = t.addEvent;
+      document.getElementById('exportArchiveBtn').textContent = t.exportArchive;
+      document.getElementById('resetArchiveBtn').textContent = t.resetArchive;
+
+      // Form Labels
+      document.getElementById('lYear').textContent = t.lYear;
+      document.getElementById('lDate').textContent = t.lDate;
+      document.getElementById('lTitle').textContent = t.lTitle;
+      document.getElementById('lBg').textContent = t.lBg;
+      document.getElementById('lFact').textContent = t.lFact;
+      document.getElementById('lFactNote').textContent = t.lFactNote;
+      document.getElementById('lAnalysis').textContent = t.lAnalysis;
+      document.getElementById('lSource').textContent = t.lSource;
+      document.getElementById('editorCancel').textContent = t.cancel;
+      document.getElementById('editorSave').textContent = t.save;
+
+      // Footer & Notice Modal
+      document.getElementById('footerGithub').textContent = t.footerGithub;
+      document.getElementById('footerNotice').textContent = t.footerNotice;
+      document.getElementById('noticeTitle').textContent = t.noticeTitle;
+      document.getElementById('noticeList').innerHTML = t.noticeItems.map(item => `
+        <div class="notice-item">
+          <h4>${esc(item.title)}</h4>
+          <p>${esc(item.body)}</p>
+        </div>
+      `).join('');
+
+      renderTimeline(t);
+      renderHall(t);
+    }
+
+    function getOrderedGroups() {
+      const list = state.events[state.lang] || [];
+      // Preserve year ascending order (Level 1), and preserve user's exact custom order within each year (Level 2)
+      const map = new Map();
+      list.forEach(item => {
+        const y = Number(item.year) || 2000;
+        if (!map.has(y)) map.set(y, []);
+        map.get(y).push(item);
+      });
+      return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
+    }
+
+    function renderTimeline(t) {
+      document.getElementById('muskName').textContent = t.muskName;
+      document.getElementById('muskSub').textContent = t.muskSub;
+
+      const groups = getOrderedGroups();
+      const chunks = [];
+
+      groups.forEach(([year, items]) => {
+        const yearLabel = `${year}${t.yearSuffix}`;
+        const yearHasActive = items.some(ev => ev.id === state.activeId);
+
+        chunks.push(`
+          <div class="spine-year-row ${yearHasActive ? 'is-active' : ''}" data-year="${year}">
+            <div class="spine-year-wrap">
+              <span class="spine-year-label">${esc(yearLabel)}</span>
+            </div>
+          </div>
+        `);
+
+        items.forEach((item, idxInYear) => {
+          const isOpen = state.openNoteId === item.id;
+          const isActive = state.activeId === item.id;
+
+          const noteBlocks = [];
+          if (item.factNote && item.factNote.trim()) {
+            noteBlocks.push(`
+              <li class="note-item">
+                <span class="note-item-head"><span class="note-kind">${esc(t.factNoteTag)}</span></span>
+                <span class="note-text">${esc(item.factNote)}</span>
+              </li>
+            `);
+          }
+          if (item.analysis && item.analysis.trim()) {
+            noteBlocks.push(`
+              <li class="note-item">
+                <span class="note-item-head"><span class="note-kind is-analysis">${esc(t.analysisTag)}</span></span>
+                <span class="note-text">${esc(item.analysis)}</span>
+              </li>
+            `);
+          }
+          const noteCount = noteBlocks.length;
+
+          const noteBtnHtml = noteCount > 0
+            ? `<button type="button" class="note-inline" data-toggle-note="${esc(item.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">${esc(t.noteWord)} ${noteCount}</button>`
+            : '';
+
+          const notePanelHtml = noteCount > 0
+            ? `
+              <div class="note-panel" role="region" aria-label="${esc(t.noteWord)}">
+                <ul class="note-list">${noteBlocks.join('')}</ul>
+                ${item.source ? `<div class="note-source">${esc(t.sourcePrefix)}${esc(item.source)}</div>` : ''}
+              </div>
+            `
+            : '';
+
+          chunks.push(`
+            <article
+              class="t-row ${isOpen ? 'has-note' : ''} ${isActive ? 'is-active' : ''}"
+              id="${esc(item.id)}"
+              data-id="${esc(item.id)}"
+              data-year="${year}"
+              data-node-id="${esc(item.id)}"
+              data-node-label="${esc(yearLabel)} ${esc(item.title)}"
+            >
+              <div class="t-left">
+                <h2 class="t-title">${esc(item.title)}</h2>
+                <div class="t-date">${esc(item.exactDate)}</div>
+                <div class="node-ed-ops">
+                  <button type="button" class="mini-op" data-move-up="${esc(item.id)}" ${idxInYear === 0 ? 'disabled' : ''}>${t.opUp}</button>
+                  <button type="button" class="mini-op" data-move-down="${esc(item.id)}" ${idxInYear === items.length - 1 ? 'disabled' : ''}>${t.opDown}</button>
+                  <button type="button" class="mini-op" data-edit-node="${esc(item.id)}">${t.opEdit}</button>
+                  <button type="button" class="mini-op is-danger" data-del-node="${esc(item.id)}">${t.opDel}</button>
+                </div>
+              </div>
+
+              <div class="t-axis">
+                <button
+                  type="button"
+                  class="node-bead-btn"
+                  data-toggle-note="${esc(item.id)}"
+                  aria-label="${esc(yearLabel)} ${esc(item.title)}"
+                >
+                  <span class="node-bead" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="t-right">
+                <div class="fact-stack">
+                  <p class="fact-line"><span class="fact-key">${esc(t.bgKey)}</span><span>${esc(item.bg)}</span></p>
+                  <p class="fact-line"><span class="fact-key">${esc(t.factKey)}</span><span>${esc(item.fact)}</span>${noteBtnHtml}</p>
+                </div>
+                ${notePanelHtml}
+              </div>
+            </article>
+          `);
+        });
+      });
+
+      document.getElementById('timelineList').innerHTML = chunks.join('');
+    }
+
+    function renderHall(t) {
+      document.getElementById('hallTitle').textContent = t.hallTitle;
+      document.getElementById('hallManifesto').innerHTML = t.manifesto.map(p => `<p>${esc(p)}</p>`).join('');
+
+      document.getElementById('pillarList').innerHTML = t.pillars.map(p => {
+        const classes = [
+          'p-row',
+          p.live ? 'is-live' : '',
+          p.reserved ? 'is-reserved' : '',
+          p.gapTop ? 'is-gap-top' : ''
+        ].filter(Boolean).join(' ');
+
+        const rightHtml = p.figure
+          ? `
+            <button type="button" class="figure-link" data-open="musk">
+              <span class="figure-name">${esc(p.figure.name)}</span>
+              <span class="figure-span">${esc(p.figure.span)}</span>
+              <span class="figure-arrow" aria-hidden="true">→</span>
+            </button>
+          `
+          : `<span class="p-empty">${esc(p.empty)}</span>`;
+
+        return `
+          <div class="${classes}">
+            <div class="p-left"><h2 class="p-name">${esc(p.name)}</h2></div>
+            <div class="p-axis"><span class="p-dot" aria-hidden="true"></span></div>
+            <div class="p-right">${rightHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       Editor Operations (Add / Edit / Reorder Within Year / Delete / Export)
+       ===================================================================== */
+    const editorModal = document.getElementById('editorModal');
+
+    function openEditor(nodeId = null) {
+      const t = COPY[state.lang];
+      state.editingNodeId = nodeId;
+      document.getElementById('editorModalTitle').textContent = nodeId ? t.modalEditTitle : t.modalAddTitle;
+
+      const existing = nodeId ? state.events[state.lang].find(x => x.id === nodeId) : null;
+      document.getElementById('fYear').value = existing ? existing.year : 2024;
+      document.getElementById('fDate').value = existing ? existing.exactDate : '';
+      document.getElementById('fTitle').value = existing ? existing.title : '';
+      document.getElementById('fBg').value = existing ? existing.bg : '';
+      document.getElementById('fFact').value = existing ? existing.fact : '';
+      document.getElementById('fFactNote').value = existing ? (existing.factNote || '') : '';
+      document.getElementById('fAnalysis').value = existing ? (existing.analysis || '') : '';
+      document.getElementById('fSource').value = existing ? (existing.source || '') : '';
+
+      editorModal.classList.add('is-open');
+      setTimeout(() => document.getElementById('fTitle').focus(), 20);
+    }
+
+    function moveNodeInYear(nodeId, delta) {
+      const list = state.events[state.lang];
+      const idx = list.findIndex(x => x.id === nodeId);
+      if (idx === -1) return;
+      const year = Number(list[idx].year);
+      const sameYearIndices = list
+        .map((it, i) => (Number(it.year) === year ? i : -1))
+        .filter(i => i !== -1);
+      const pos = sameYearIndices.indexOf(idx);
+      const targetPos = pos + delta;
+      if (targetPos < 0 || targetPos >= sameYearIndices.length) return;
+      const swapIdx = sameYearIndices[targetPos];
+      const temp = list[idx];
+      list[idx] = list[swapIdx];
+      list[swapIdx] = temp;
+      saveEvents();
+      render();
+    }
+
+    function exportReadableArchive() {
+      const t = COPY[state.lang];
+      const groups = getOrderedGroups();
+      const lines = [`# ${t.muskName}（${t.muskSub}）`];
+      groups.forEach(([year, items]) => {
+        lines.push(`\n## ${year}${t.yearSuffix}`);
+        items.forEach(ev => {
+          lines.push(`- **${ev.exactDate}｜${ev.title}**`);
+          lines.push(`  - ${t.bgKey}：${ev.bg}`);
+          lines.push(`  - ${t.factKey}：${ev.fact}`);
+          if (ev.factNote) lines.push(`  - ${t.noteWord}（${t.factNoteTag}）：${ev.factNote}`);
+          if (ev.analysis) lines.push(`  - ${t.noteWord}（${t.analysisTag}）：${ev.analysis}`);
+          if (ev.source) lines.push(`  - ${t.sourcePrefix}${ev.source}`);
+        });
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(t.toastCopied)).catch(() => fallbackCopy(text, t.toastCopied));
+      } else {
+        fallbackCopy(text, t.toastCopied);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      showToast(msg);
+    }
+
+    function syncActiveBead() {
+      if (state.view !== 'musk' || state.openNoteId) return;
+      const rows = Array.from(document.querySelectorAll('#timelineList .t-row'));
+      if (!rows.length) return;
+      const focalY = window.innerHeight * 0.36;
+      let bestRow = rows[0];
+      let minDist = Infinity;
+      rows.forEach(row => {
+        const r = row.getBoundingClientRect();
+        const dist = Math.abs((r.top + 12) - focalY);
+        if (dist < minDist) {
+          minDist = dist;
+          bestRow = row;
+        }
+      });
+      const bestId = bestRow.dataset.id;
+      const bestYear = bestRow.dataset.year;
+      if (bestId !== state.activeId) {
+        state.activeId = bestId;
+        rows.forEach(row => row.classList.toggle('is-active', row.dataset.id === bestId));
+        document.querySelectorAll('#timelineList .spine-year-row').forEach(yRow => {
+          yRow.classList.toggle('is-active', yRow.dataset.year === bestYear);
+        });
+      }
+    }
+
+    function switchView(target) {
+      if (state.view === target) return;
+      state.view = target;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       Events
+       ===================================================================== */
+    document.getElementById('brandBtn').addEventListener('click', () => switchView('hall'));
+    document.querySelectorAll('.island-tab[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    document.getElementById('langZh').addEventListener('click', () => {
+      if (state.lang !== 'zh') { state.lang = 'zh'; render(); }
+    });
+    document.getElementById('langEn').addEventListener('click', () => {
+      if (state.lang !== 'en') { state.lang = 'en'; render(); }
+    });
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      render();
+    });
+
+    document.getElementById('editorModeBtn').addEventListener('click', () => {
+      state.isEditing = !state.isEditing;
+      render();
+    });
+
+    document.getElementById('addEventBtn').addEventListener('click', () => openEditor(null));
+    document.getElementById('exportArchiveBtn').addEventListener('click', exportReadableArchive);
+    document.getElementById('resetArchiveBtn').addEventListener('click', () => {
+      state.events = cloneInitial();
+      saveEvents();
+      render();
+      showToast(COPY[state.lang].toastReset);
+    });
+
+    document.getElementById('nodeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const payload = {
+        id: state.editingNodeId || ('e_' + Date.now()),
+        year: Number(document.getElementById('fYear').value) || 2024,
+        exactDate: document.getElementById('fDate').value.trim(),
+        title: document.getElementById('fTitle').value.trim(),
+        bg: document.getElementById('fBg').value.trim(),
+        fact: document.getElementById('fFact').value.trim(),
+        factNote: document.getElementById('fFactNote').value.trim(),
+        analysis: document.getElementById('fAnalysis').value.trim(),
+        source: document.getElementById('fSource').value.trim()
+      };
+      const list = state.events[state.lang];
+      if (state.editingNodeId) {
+        const idx = list.findIndex(x => x.id === state.editingNodeId);
+        if (idx !== -1) list[idx] = payload;
+      } else {
+        list.push(payload);
+      }
+      state.activeId = payload.id;
+      saveEvents();
+      editorModal.classList.remove('is-open');
+      render();
+      showToast(COPY[state.lang].toastSaved);
+    });
+
+    document.getElementById('editorClose').addEventListener('click', () => editorModal.classList.remove('is-open'));
+    document.getElementById('editorCancel').addEventListener('click', () => editorModal.classList.remove('is-open'));
+    editorModal.addEventListener('click', (e) => { if (e.target === editorModal) editorModal.classList.remove('is-open'); });
+
+    document.getElementById('timelineList').addEventListener('click', (e) => {
+      const upBtn = e.target.closest('[data-move-up]');
+      if (upBtn) { moveNodeInYear(upBtn.dataset.moveUp, -1); return; }
+
+      const downBtn = e.target.closest('[data-move-down]');
+      if (downBtn) { moveNodeInYear(downBtn.dataset.moveDown, 1); return; }
+
+      const editBtn = e.target.closest('[data-edit-node]');
+      if (editBtn) { openEditor(editBtn.dataset.editNode); return; }
+
+      const delBtn = e.target.closest('[data-del-node]');
+      if (delBtn) {
+        const id = delBtn.dataset.delNode;
+        state.events[state.lang] = state.events[state.lang].filter(x => x.id !== id);
+        if (state.openNoteId === id) state.openNoteId = null;
+        saveEvents();
+        render();
+        showToast(COPY[state.lang].toastDeleted);
+        return;
+      }
+
+      const toggle = e.target.closest('[data-toggle-note]');
+      if (!toggle) return;
+      const id = toggle.dataset.toggleNote;
+      state.activeId = id;
+      state.openNoteId = (state.openNoteId === id) ? null : id;
+      render();
+    });
+
+    document.getElementById('pillarList').addEventListener('click', (e) => {
+      const link = e.target.closest('[data-open]');
+      if (link) switchView(link.dataset.open);
+    });
+
+    const noticeModal = document.getElementById('noticeModal');
+    document.getElementById('footerNotice').addEventListener('click', () => noticeModal.classList.add('is-open'));
+    document.getElementById('noticeClose').addEventListener('click', () => noticeModal.classList.remove('is-open'));
+    noticeModal.addEventListener('click', (e) => { if (e.target === noticeModal) noticeModal.classList.remove('is-open'); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        noticeModal.classList.remove('is-open');
+        editorModal.classList.remove('is-open');
+      }
+    });
+
+    let rafLock = false;
+    window.addEventListener('scroll', () => {
+      if (!rafLock) {
+        rafLock = true;
+        requestAnimationFrame(() => {
+          syncActiveBead();
+          rafLock = false;
+        });
+      }
+    }, { passive: true });
+
+    render();
+  </script>
+
+  </body>
+</html>
